@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cliente/
+Disallow: /carrinho/
+Disallow: /orcamento/
+Disallow: /pedido/
+Disallow: /visita/
+
+Sitemap: /sitemap.xml
