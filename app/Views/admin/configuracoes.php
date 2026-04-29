@@ -3,18 +3,33 @@
 
 <h1 class="text-2xl font-bold mb-6">Configurações do site</h1>
 
-<a href="<?= base_url('admin/configuracoes/tema') ?>" class="block mb-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl p-5 hover:shadow-md transition group">
-    <div class="flex items-center gap-4">
-        <div class="bg-white/10 p-2.5 rounded-lg">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h7"/></svg>
+<div class="grid md:grid-cols-2 gap-4 mb-6">
+    <a href="<?= base_url('admin/configuracoes/tema') ?>" class="block bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl p-5 hover:shadow-md transition group">
+        <div class="flex items-center gap-4">
+            <div class="bg-white/10 p-2.5 rounded-lg">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h7"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="font-semibold">Conteúdo da home</div>
+                <div class="text-sm text-slate-300">Quais seções aparecem na página inicial.</div>
+            </div>
+            <svg class="h-5 w-5 text-slate-400 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </div>
-        <div class="flex-1">
-            <div class="font-semibold">Conteúdo da home</div>
-            <div class="text-sm text-slate-300">Escolha quais seções aparecem na sua página inicial.</div>
+    </a>
+
+    <a href="<?= base_url('admin/configuracoes/integracoes') ?>" class="block bg-gradient-to-r from-emerald-700 to-emerald-600 text-white rounded-xl p-5 hover:shadow-md transition group">
+        <div class="flex items-center gap-4">
+            <div class="bg-white/10 p-2.5 rounded-lg">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="font-semibold">Integrações & marketing</div>
+                <div class="text-sm text-emerald-100">Google Analytics, Meta Pixel, RD Station…</div>
+            </div>
+            <svg class="h-5 w-5 text-emerald-200 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </div>
-        <svg class="h-5 w-5 text-slate-400 group-hover:translate-x-1 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-    </div>
-</a>
+    </a>
+</div>
 
 <form method="post" enctype="multipart/form-data" action="<?= base_url('admin/configuracoes/salvar') ?>" class="space-y-6 max-w-3xl">
     <?= csrf_field() ?>

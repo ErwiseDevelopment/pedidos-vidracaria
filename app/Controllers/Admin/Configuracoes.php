@@ -23,6 +23,10 @@ class Configuracoes extends BaseController
         'home_dep2_texto', 'home_dep2_autor', 'home_dep2_cidade',
         'home_dep3_texto', 'home_dep3_autor', 'home_dep3_cidade',
         'home_tema',
+        // Integrações / tracking
+        'tracking_gtm_id', 'tracking_ga4_id', 'tracking_meta_pixel',
+        'tracking_search_console', 'tracking_rd_token', 'tracking_hotjar_id',
+        'tracking_clarity_id', 'tracking_head_extra', 'tracking_body_extra',
     ];
 
     public function index()
@@ -31,6 +35,30 @@ class Configuracoes extends BaseController
             'titulo' => 'Configurações',
             'cfg'    => (new ConfiguracaoModel())->todas(),
         ]);
+    }
+
+    public function integracoes()
+    {
+        return view('admin/integracoes', [
+            'titulo' => 'Integrações e marketing',
+            'cfg'    => (new ConfiguracaoModel())->todas(),
+        ]);
+    }
+
+    public function salvarIntegracoes()
+    {
+        $model = new ConfiguracaoModel();
+        $campos = [
+            'tracking_gtm_id', 'tracking_ga4_id', 'tracking_meta_pixel',
+            'tracking_search_console', 'tracking_rd_token', 'tracking_hotjar_id',
+            'tracking_clarity_id', 'tracking_head_extra', 'tracking_body_extra',
+        ];
+        foreach ($campos as $c) {
+            $valor = trim((string) $this->request->getPost($c));
+            $model->definir($c, $valor);
+        }
+        config_site_reset();
+        return redirect()->to('/admin/configuracoes/integracoes')->with('msg', 'Integrações atualizadas. Verifique no site se os scripts estão carregando.');
     }
 
     public function tema()

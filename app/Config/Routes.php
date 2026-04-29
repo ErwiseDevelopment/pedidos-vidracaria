@@ -138,6 +138,8 @@ $routes->group('admin', static function ($routes) {
     $routes->post('configuracoes/salvar', 'Admin\Configuracoes::salvar');
     $routes->get('configuracoes/tema', 'Admin\Configuracoes::tema');
     $routes->post('configuracoes/tema/salvar', 'Admin\Configuracoes::salvarTema');
+    $routes->get('configuracoes/integracoes', 'Admin\Configuracoes::integracoes');
+    $routes->post('configuracoes/integracoes/salvar', 'Admin\Configuracoes::salvarIntegracoes');
 
     $routes->get('sistema', 'Admin\Sistema::index');
     $routes->post('sistema/migrar', 'Admin\Sistema::migrar');

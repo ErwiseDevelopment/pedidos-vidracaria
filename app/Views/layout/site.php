@@ -77,6 +77,53 @@ $canonical   = $canonical ?? $urlAtual;
         tailwind.config = { theme: { extend: { colors: { brand: '<?= esc($corPrimaria) ?>' } } } };
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <?php // === Verificação Google Search Console === ?>
+    <?php if (!empty($cfg['tracking_search_console'])): ?>
+        <meta name="google-site-verification" content="<?= esc($cfg['tracking_search_console']) ?>">
+    <?php endif; ?>
+
+    <?php // === Google Tag Manager === ?>
+    <?php if (!empty($cfg['tracking_gtm_id'])): ?>
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?= esc($cfg['tracking_gtm_id']) ?>');</script>
+    <?php endif; ?>
+
+    <?php // === Google Analytics 4 (só se NÃO estiver usando GTM) === ?>
+    <?php if (empty($cfg['tracking_gtm_id']) && !empty($cfg['tracking_ga4_id'])): ?>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=<?= esc($cfg['tracking_ga4_id']) ?>"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '<?= esc($cfg['tracking_ga4_id']) ?>');
+        </script>
+    <?php endif; ?>
+
+    <?php // === Meta Pixel (Facebook) === ?>
+    <?php if (!empty($cfg['tracking_meta_pixel'])): ?>
+        <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '<?= esc($cfg['tracking_meta_pixel']) ?>');fbq('track', 'PageView');</script>
+        <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=<?= esc($cfg['tracking_meta_pixel']) ?>&ev=PageView&noscript=1"></noscript>
+    <?php endif; ?>
+
+    <?php // === RD Station === ?>
+    <?php if (!empty($cfg['tracking_rd_token'])): ?>
+        <script type="text/javascript" async src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/<?= esc($cfg['tracking_rd_token']) ?>-loader.js"></script>
+    <?php endif; ?>
+
+    <?php // === Hotjar === ?>
+    <?php if (!empty($cfg['tracking_hotjar_id'])): ?>
+        <script>(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:<?= (int) $cfg['tracking_hotjar_id'] ?>,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');</script>
+    <?php endif; ?>
+
+    <?php // === Microsoft Clarity === ?>
+    <?php if (!empty($cfg['tracking_clarity_id'])): ?>
+        <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","<?= esc($cfg['tracking_clarity_id']) ?>");</script>
+    <?php endif; ?>
+
+    <?php // === Scripts customizados no <head> === ?>
+    <?php if (!empty($cfg['tracking_head_extra'])): ?>
+        <?= $cfg['tracking_head_extra'] ?>
+    <?php endif; ?>
     <style>
         body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
         .btn-brand { background: <?= esc($corPrimaria) ?>; color: white; }
@@ -91,6 +138,10 @@ $canonical   = $canonical ?? $urlAtual;
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+<?php if (!empty($cfg['tracking_gtm_id'])): ?>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= esc($cfg['tracking_gtm_id']) ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<?php endif; ?>
 
 <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
@@ -228,5 +279,10 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
+
+<?php // === Scripts customizados antes do </body> === ?>
+<?php if (!empty($cfg['tracking_body_extra'])): ?>
+    <?= $cfg['tracking_body_extra'] ?>
+<?php endif; ?>
 </body>
 </html>
